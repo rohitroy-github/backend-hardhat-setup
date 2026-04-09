@@ -105,24 +105,6 @@ Optional values can be set in .env for Sepolia deploys, verification, and gas re
 - COINMARKETCAP_API_KEY
 - REPORT_GAS_USAGE=true (optional)
 
-## Common Issues
-
-1. HH601 Script doesn't exist
-
-Use the correct path:
-
-```powershell
-npx hardhat run scripts/deploy.js --network localhost
-```
-
-2. PowerShell path issue with [dev]
-
-Because [] can be treated as wildcard characters, use LiteralPath:
-
-```powershell
-Set-Location -LiteralPath "C:\Users\rohit.f.roy\OneDrive - Accenture\Desktop\[dev]\github-pulls\backend-hardhat-setup"
-```
-
 ## Notes
 
 - This repo is intentionally minimal and backend-focused.

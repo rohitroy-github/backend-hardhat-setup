@@ -29,13 +29,13 @@ git clone <YOUR_GITHUB_REPO_URL>
 Example:
 
 ```powershell
-git clone https://github.com/<your-username>/backend-hardhat-setup.git
+git clone https://github.com/rohitroy-github/backend-hardhat-setup.git
 ```
 
 Move into the project folder:
 
 ```powershell
-Set-Location -LiteralPath ".\backend-hardhat-setup"
+cd .\backend-hardhat-setup
 ```
 
 ## 3) Install Dependencies
@@ -74,7 +74,7 @@ Use two terminals.
 ### Terminal 1: Start Hardhat Node
 
 ```powershell
-Set-Location -LiteralPath ".\backend-hardhat-setup"
+cd .\backend-hardhat-setup
 npm run node
 ```
 
@@ -83,7 +83,7 @@ Keep this terminal running.
 ### Terminal 2: Deploy to Localhost
 
 ```powershell
-Set-Location -LiteralPath ".\backend-hardhat-setup"
+cd .\backend-hardhat-setup
 npm run deploy:localhost
 ```
 

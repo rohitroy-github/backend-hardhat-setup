@@ -6,9 +6,16 @@ async function main() {
   Deploy the Starter contract and print a detailed deployment summary.
   Starter has no constructor arguments.
   */
+  const contractName = "Starter";
+  const compilerVersion =
+    hre.config.solidity?.version ||
+    hre.config.solidity?.compilers?.[0]?.version ||
+    "unknown";
+  const deploymentStartedAt = Date.now();
   const deployer = await ethers.provider.getSigner();
+  const balanceBeforeWei = await ethers.provider.getBalance(deployer.address);
 
-  const starter = await ethers.deployContract("Starter");
+  const starter = await ethers.deployContract(contractName);
   await starter.waitForDeployment();
 
   const contractAddress = await starter.getAddress();
@@ -19,18 +26,33 @@ async function main() {
   }
 
   const receipt = await deploymentTx.wait();
+  const balanceAfterWei = await ethers.provider.getBalance(deployer.address);
+  const balanceSpentWei =
+    balanceBeforeWei >= balanceAfterWei
+      ? balanceBeforeWei - balanceAfterWei
+      : 0n;
+  const owner = await starter.owner();
+  const deploymentDurationMs = Date.now() - deploymentStartedAt;
 
-  console.log("Contract successfully deployed:", contractAddress);
   console.log("\n================ Deployment Summary ================");
+  console.log("Contract Name:", contractName);
+  console.log("Compiler Version:", compilerVersion);
   console.log("Network:", hre.network.name);
   console.log("Chain ID:", hre.network.config.chainId || "unknown");
   console.log("Deployer:", deployer.address);
   console.log("Deployment Tx Hash:", deploymentTx.hash);
   console.log("Deployed Block:", receipt ? receipt.blockNumber : "unknown");
-  console.log("Contract Address:", contractAddress);
+  console.log("Contract Address:", `${contractAddress} ✅`);
+  console.log("Contract Owner:", owner);
+  console.log("Deployment Duration (sec):", (deploymentDurationMs / 1000).toFixed(2));
 
   console.log("\nConstructor Inputs:");
   console.log("None");
+
+  console.log("\nDeployer Balance:");
+  console.log("Balance Before (ETH):", ethers.formatEther(balanceBeforeWei));
+  console.log("Balance After (ETH):", ethers.formatEther(balanceAfterWei));
+  console.log("Balance Spent (ETH):", ethers.formatEther(balanceSpentWei));
 
   const gasUsed = receipt ? receipt.gasUsed : 0n;
   const gasPriceWei = (receipt && receipt.gasPrice) || deploymentTx.gasPrice || 0n;
