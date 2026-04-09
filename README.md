@@ -13,7 +13,7 @@ It is meant to help quickly boot a local blockchain backend, compile contracts, 
 ## Tech Stack
 
 - Node.js
-- Hardhat
+- Hardhat (latest 2.x line)
 - Ethers (via Hardhat toolbox)
 - Mocha/Chai test tooling
 - Optional gas reporting
@@ -67,12 +67,12 @@ npm run deploy:localhost
 
 ## Available npm Scripts
 
-- npm run compile: Compile contracts
-- npm test: Run tests
-- npm run node: Start local Hardhat node
-- npm run clean: Clear artifacts/cache
-- npm run deploy: Run deploy script on default network
-- npm run deploy:localhost: Deploy to localhost network
+- npm run compile: runs `hardhat compile`
+- npm test: runs `hardhat test`
+- npm run node: runs `hardhat node`
+- npm run clean: runs `hardhat clean`
+- npm run deploy: runs `hardhat run scripts/deploy.js`
+- npm run deploy:localhost: runs `hardhat run scripts/deploy.js --network localhost`
 
 ## Project Structure
 
